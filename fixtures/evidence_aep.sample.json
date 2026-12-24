@@ -49,13 +49,13 @@
     "policy_hash": "4639b7304c42bc0596c628e12b2112f65454602a9517053b18f2771faa9c5487",
     "version": "1.0"
   },
-  "proof_hash": "338df6c49c3af444865753702d26d8284fc6bc04fcb216f41c9a3704ed79b1f4",
+  "proof_hash": "80384cc1469a2e9519973aa9b252abae62de053ccdf7e732584e1d198cbe86c6",
   "proof_type": "AEP",
-  "signed_at": "2026-12-24T07:36:47Z",
+  "signed_at": "2026-12-24T07:53:06Z",
   "timestamp_source": "producer_clock_unverified",
   "verifier": {
     "name": "verify_aep.py",
-    "sha256": "97157a20c273ccd15ecfa98e53c87301227ed77db89f647eec8b290cb36f8d2a",
+    "sha256": "50d17607ef5b26eda8db0af21e5ed2d1856512a4ed1e7d4acd2594c6dedb4513",
     "version": "0.1.1"
   },
   "version": "0.1.2-logical"
