@@ -143,11 +143,11 @@ def generate():
         "JCS": "IMPLEMENTED IN SOURCE",
         "POLICY_DOCUMENT_BINDING": "IMPLEMENTED IN SOURCE",
         "VERIFIER_IDENTITY": "IMPLEMENTED IN SOURCE",
-        "Ed25519": "NOT IMPLEMENTED",
+        "Ed25519": "IMPLEMENTED_DETACHED_SIGNATURE",
         "AUTHORITY_VERIFICATION": "NOT IMPLEMENTED",
         "INTEROPERABILITY": "NOT ESTABLISHED"
       },
-      "disclaimer": "Logical envelope only. verifier.sha256 identifica o arquivo, proof_hash protege integridade. Nenhum substitui assinatura Ed25519."
+      "disclaimer": "Logical envelope only. verifier.sha256 identifica o arquivo, proof_hash protege integridade. Assinatura Ed25519 destacada (.sig) gerada apos este envelope; verificar com keys/ed25519.pub."
     }
     proof_hash = sha256(canonical(body))
     aep = {**body, "proof_hash": proof_hash}
