@@ -4,6 +4,7 @@
 import json, hashlib, os, sys, re
 from pathlib import Path
 import rfc8785
+import subprocess
 from datetime import datetime, timezone
 from authority import verify_authority
 
@@ -182,6 +183,17 @@ def verify():
     if not ok:
         fail(f"autoridade inválida: {reason}")
     print("AUTHORITY CHECK: PASS - DELEGATION_CHAIN_V1 OK")
+    tsr = Path("evidence_aep.json.tsr")
+    if tsr.exists():
+        r = subprocess.run(["openssl", "ts", "-verify", "-data", "evidence_aep.json",
+                            "-in", str(tsr), "-CAfile", "keys/tsa/cacert.pem",
+                            "-untrusted", "keys/tsa/tsa.crt"],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            fail(f"timestamp inválido: {r.stderr.strip()}")
+        print("TIMESTAMP CHECK: PASS - RFC3161 FREETSA OK")
+    else:
+        print("TIMESTAMP CHECK: SKIP - sem evidence_aep.json.tsr")
     print("LOGICAL INTEGRITY CHECK: PASS - FROZEN_BASELINE_IDENTITY OK")
 
 if __name__ == "__main__":
