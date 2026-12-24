@@ -1,0 +1,62 @@
+{
+  "authority": {
+    "actor": "xa-trust-verifier",
+    "delegation": "github-actions",
+    "note": "Delegação verificável em keys/delegation.json, raiz fixada em keys/root_ed25519.pub."
+  },
+  "classification": {
+    "AUTHORITY_VERIFICATION": "IMPLEMENTED_DELEGATION_CHAIN_V1",
+    "Ed25519": "IMPLEMENTED_DETACHED_SIGNATURE",
+    "FROZEN_BASELINE_IDENTITY": "VERIFIED_WITHIN_DECLARED_LOCAL_VALIDATION",
+    "INTEROPERABILITY": "NOT ESTABLISHED",
+    "JCS": "IMPLEMENTED IN SOURCE",
+    "LEGACY_MANIFEST_CONSISTENCY": "IMPLEMENTED IN SOURCE",
+    "POLICY_DOCUMENT_BINDING": "IMPLEMENTED IN SOURCE",
+    "VERIFIER_IDENTITY": "IMPLEMENTED IN SOURCE"
+  },
+  "disclaimer": "Logical envelope only. verifier.sha256 identifica o arquivo, proof_hash protege integridade. Assinatura Ed25519 destacada (.sig) gerada apos este envelope; verificar com keys/ed25519.pub.",
+  "evidence_ref": {
+    "artifact": "evidence.json",
+    "files": {
+      "README.md": "176ce60d98b7c714ff753d873c2c62daa0f1c21b91809e394d537c18cd9c4a1c",
+      "requirements.txt": "2ae3b087a121b10f240676f75930bee7e23acaa59a0ef478b20478e82b008d48",
+      "verify_automation.py": "f2415b98e799de5a756260f958481595cbda96b38cec00c7ae440cb15cfe0f7b"
+    },
+    "legacy_file_hash": "ec31e929be053697a82e0f5815e8c549dcb033fcabd74bbe5a79c81cc7afe51e",
+    "status": "ok"
+  },
+  "execution": {
+    "commit": "local",
+    "run_id": "local",
+    "workflow": "verify-global"
+  },
+  "frozen_baseline": {
+    "README.md": "176ce60d98b7c714ff753d873c2c62daa0f1c21b91809e394d537c18cd9c4a1c",
+    "requirements.txt": "2ae3b087a121b10f240676f75930bee7e23acaa59a0ef478b20478e82b008d48",
+    "verify_automation.py": "f2415b98e799de5a756260f958481595cbda96b38cec00c7ae440cb15cfe0f7b"
+  },
+  "intent": {
+    "action": "verify_automation",
+    "inputs": [
+      "README.md",
+      "requirements.txt",
+      "verify_automation.py"
+    ]
+  },
+  "policy": {
+    "id": "verify-global",
+    "note": "POLICY_DOCUMENT_INTEGRITY != POLICY_EXECUTION_PROOF",
+    "policy_hash": "4639b7304c42bc0596c628e12b2112f65454602a9517053b18f2771faa9c5487",
+    "version": "1.0"
+  },
+  "proof_hash": "338df6c49c3af444865753702d26d8284fc6bc04fcb216f41c9a3704ed79b1f4",
+  "proof_type": "AEP",
+  "signed_at": "2026-12-24T07:36:47Z",
+  "timestamp_source": "producer_clock_unverified",
+  "verifier": {
+    "name": "verify_aep.py",
+    "sha256": "97157a20c273ccd15ecfa98e53c87301227ed77db89f647eec8b290cb36f8d2a",
+    "version": "0.1.1"
+  },
+  "version": "0.1.2-logical"
+}
