@@ -4,6 +4,8 @@
 import json, hashlib, os, sys, re
 from pathlib import Path
 import rfc8785
+from datetime import datetime, timezone
+from authority import verify_authority
 
 EXPECTED_FILES = {"README.md", "requirements.txt", "verify_automation.py"}
 EXPECTED_VERSION = "0.1.2-logical"
@@ -127,10 +129,10 @@ def generate():
     validate_frozen_baseline(legacy["files"])
     policy_hash = sha256(canonical(POLICY_DOC))
     body = {
-      "proof_type": "AEP", "version": EXPECTED_VERSION,
+      "proof_type": "AEP", "signed_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "timestamp_source": "producer_clock_unverified", "version": EXPECTED_VERSION,
       "intent": {"action": "verify_automation", "inputs": sorted(list(legacy["files"].keys()))},
       "authority": {"actor": "xa-trust-verifier", "delegation": "github-actions",
-                    "note": "Declaração apenas. Não comprova autorização do Actions nem autentica executor. Não substitui Ed25519."},
+                    "note": "Delegação verificável em keys/delegation.json, raiz fixada em keys/root_ed25519.pub."},
       "policy": {"id": POLICY_DOC["id"], "version": POLICY_DOC["version"], "policy_hash": policy_hash,
                  "note": "POLICY_DOCUMENT_INTEGRITY != POLICY_EXECUTION_PROOF"},
       "execution": {"run_id": os.getenv("GITHUB_RUN_ID", "local"), "commit": os.getenv("GITHUB_SHA", "local"), "workflow": "verify-global"},
@@ -144,7 +146,7 @@ def generate():
         "POLICY_DOCUMENT_BINDING": "IMPLEMENTED IN SOURCE",
         "VERIFIER_IDENTITY": "IMPLEMENTED IN SOURCE",
         "Ed25519": "IMPLEMENTED_DETACHED_SIGNATURE",
-        "AUTHORITY_VERIFICATION": "NOT IMPLEMENTED",
+        "AUTHORITY_VERIFICATION": "IMPLEMENTED_DELEGATION_CHAIN_V1",
         "INTEROPERABILITY": "NOT ESTABLISHED"
       },
       "disclaimer": "Logical envelope only. verifier.sha256 identifica o arquivo, proof_hash protege integridade. Assinatura Ed25519 destacada (.sig) gerada apos este envelope; verificar com keys/ed25519.pub."
@@ -171,6 +173,15 @@ def verify():
     validate_frozen_baseline(check["evidence_ref"]["files"])
     legacy, _ = load_legacy()
     if legacy["files"] != check["evidence_ref"]["files"]: fail("evidence.json divergente do evidence_ref")
+    ok, reason = verify_authority(
+        Path("keys/delegation.json").read_bytes(),
+        Path("keys/delegation.json.sig").read_text().strip(),
+        Path("keys/root_ed25519.pub").read_text().strip(),
+        Path("keys/ed25519.pub").read_text().strip(),
+        "evidence_aep:sign", check["signed_at"])
+    if not ok:
+        fail(f"autoridade inválida: {reason}")
+    print("AUTHORITY CHECK: PASS - DELEGATION_CHAIN_V1 OK")
     print("LOGICAL INTEGRITY CHECK: PASS - FROZEN_BASELINE_IDENTITY OK")
 
 if __name__ == "__main__":
